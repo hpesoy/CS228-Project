@@ -1,0 +1,6 @@
+# Notebook interface and interactive display support.
+# Install after the recorded core packages as described in README.md.
+notebook
+ipykernel
+requests
+jinja2

@@ -1,126 +1,237 @@
-# CS228 Checkpoint 1: Targeted Label Poisoning in Face Verification
+# Targeted Label Poisoning in Face Verification — Checkpoint 2
 
-Author: Yoseph Feleke
-San Jose State University
-CS228: Biometric Security in AI
+**Author:** Yoseph Feleke  
+**Institution:** San Jose State University  
+**Course:** CS228: Biometric Security in AI
 
-## PROJECT OVERVIEW
+## Overview
 
-This project evaluates targeted label poisoning during face-recognition model fine-tuning. Matched clean and poisoned models are compared using cosine-similarity verification, validation-selected thresholds, and held-out test images.
+This project evaluates targeted label flipping during fine-tuning of a pretrained face-verification model. Selected attacker training images receive the victim's identity label without changing their pixels. Matched clean controls retain the original dataset labels. Verification compares normalized 512-dimensional embeddings with enrollment templates using cosine similarity.
 
-## ENVIRONMENT SETUP
+Checkpoint 2 extends the original single-pair pilot with:
 
-The experiments were run on Windows with an NVIDIA GeForce RTX 5060 Ti and PyTorch 2.11.0+cu128. An NVIDIA GPU with a compatible driver is recommended.
+- Each model's own validation-calibrated 1% and 0.1% false-match-rate (FMR) operating points, alongside the fixed clean-model reference.
+- Both attacker-to-victim and victim-to-attacker verification. Reverse evaluation does not reverse the training-label attack.
+- Six additional pairs, three budgets, and three training seeds: 54 poisoned runs and three reusable clean controls.
+- Exact error and acceptance counts, matched effects, score/threshold margin analysis, ROC curves, approximate EER, and report tables.
 
-Run the following commands in Anaconda Prompt unless otherwise indicated.
+## Repository structure
 
-### 1. Create and activate an environment
+```text
+CS228-Project/
+├── 228 Checkpoint 1.ipynb       # Main notebook, including Checkpoint 2 work
+├── README.md
+├── requirements.txt            # Recorded core package versions
+├── requirements-notebook.txt   # Notebook interface dependencies
+├── plot_validation_eer.py      # Six-panel report EER figure from saved CSV
+├── .gitignore
+├── reproducibility/
+│   ├── split_manifest.csv
+│   ├── training_labels.csv
+│   ├── experiment_config.json
+│   ├── expanded_experiment_plan.json
+│   ├── environment.json
+│   └── checkpoint_hashes.json
+├── results/
+│   ├── comparison_scores.csv
+│   ├── metrics_with_counts.csv
+│   ├── pilot_bidirectional_recalibrated.csv
+│   └── expanded/
+│       ├── expanded_metrics.csv
+│       ├── expanded_eer.csv
+│       ├── matched_poisoning_effects.csv
+│       ├── matched_effects_seed_summary.csv
+│       ├── paired_probe_margins.csv
+│       ├── margin_analysis_by_seed.csv
+│       ├── margin_analysis_seed_means.csv
+│       ├── report_roc_curve.csv
+│       ├── report_roc_operating_points.csv
+│       ├── experiment_signature.txt
+│       └── <run_name>/
+│           ├── validation_scores.csv
+│           ├── test_scores.csv
+│           ├── training_history.csv
+│           └── complete.json
+├── figures/                    # Report and presentation graphics
+└── report_updates/             # Generated LaTeX tables and error summary
+```
 
+The notebook retains its original filename. Checkpoint 2 cells appear after the Checkpoint 1 export cell and have descriptive comment headers. Local `checkpoints/`, notebook cache files, and dataset images are excluded from version control. Saved scores and logs are included instead of model weights.
+
+## Environment setup
+
+Run commands from Anaconda Prompt or an activated Conda environment. Launch Jupyter from the repository root so relative paths resolve correctly.
+
+### 1. Create an environment
+
+```powershell
 conda create -n cs228-face python=3.11 -y
 conda activate cs228-face
-
-Python 3.11 is a suggested setup version. The original recorded environment is documented in reproducibility/environment.json.
-
-### 2. Open the repository directory
-
 cd "PATH_TO_YOUR_REPOSITORY"
+```
 
-Replace PATH_TO_YOUR_REPOSITORY with the local project folder.
+Python 3.11 is a suggested setup version. The recorded experiment used Windows 11, Python 3.13.9, PyTorch 2.11.0+cu128, and an NVIDIA GeForce RTX 5060 Ti. See `reproducibility/environment.json` for the recorded environment. The suggested environment is not a verified fresh-environment reproduction.
 
-### 3. Install PyTorch with CUDA 12.8 support
+### 2. Install the recorded PyTorch packages
 
+For the recorded CUDA 12.8 package variants:
+
+```powershell
 python -m pip install torch==2.11.0 torchvision==0.26.0 --index-url https://download.pytorch.org/whl/cu128
+```
 
-This version pairing follows the official PyTorch installation instructions. [PyTorch](https://pytorch.org/get-started/previous-versions/?utm_source=chatgpt.com)
+This requires compatible Python wheels and, for GPU execution, a compatible NVIDIA driver. If these recorded versions are unavailable for your platform, use an appropriate PyTorch installation and document the version change; matching numerical results is not guaranteed.
 
-### 4. Install the remaining recorded dependencies
+### 3. Install the remaining dependencies
 
-First, create a requirements file excluding torch, torchvision, and facenet-pytorch, which are installed separately:
+`facenet-pytorch==2.6.0` declares constraints for older dependencies. The experiment retained newer PyTorch packages and installed FaceNet-PyTorch separately with `--no-deps`; a single `pip install -r requirements.txt` may therefore fail dependency resolution.
 
+Create a temporary list excluding packages installed separately:
+
+```powershell
 python -c "from pathlib import Path; p = Path('requirements.txt'); Path('requirements-base.txt').write_text('\n'.join(line for line in p.read_text().splitlines() if not line.strip().lower().startswith(('torch==', 'torchvision==', 'facenet-pytorch=='))))"
-
-Then run:
-
 python -m pip install -r requirements-base.txt
 python -m pip install --no-deps facenet-pytorch==2.6.0
-python -m pip install notebook ipykernel requests
+python -m pip install -r requirements-notebook.txt
+```
 
-The separate facenet-pytorch installation preserves the newer PyTorch environment used in this project. Its declared dependency constraints target older package versions, so a dependency check may report conflicts. This setup should be validated by running the notebook; it is not a verified fresh-environment reproduction.
+`requirements.txt` records the core experimental versions. `requirements-notebook.txt` lists additional interface dependencies, including Jinja2 for pandas styled tables, without claiming exact recorded versions. The separate FaceNet installation can produce dependency-check warnings; validate the environment by running the notebook's embedding check.
 
-### 5. Register the notebook kernel
+### 4. Register the kernel and verify the device
 
+```powershell
 python -m ipykernel install --user --name cs228-face --display-name "Python (CS228 Face)"
-
-### 6. Check GPU access
-
 python -c "import torch; print('PyTorch:', torch.__version__); print('CUDA available:', torch.cuda.is_available()); print('Device:', torch.cuda.get_device_name(0) if torch.cuda.is_available() else 'CPU')"
-
-For GPU execution, CUDA available should print True.
-
-## DATA ACCESS
-
-Dataset source:
-https://www.kaggle.com/datasets/yakhyokhuja/webface-112x112
-
-The notebook downloads the dataset using kagglehub. Internet access is required for the initial download. If Kaggle requests authentication, follow its authentication instructions locally and keep credentials out of GitHub.
-
-Subsequent runs normally reuse the cached dataset. Restarting the notebook kernel does not delete that cache.
-
-The distribution used in these experiments lists its license as unknown. Dataset images are excluded from this repository.
-
-## RUNNING THE NOTEBOOK
-
-Launch Jupyter from the repository directory:
-
 python -m notebook
+```
 
-Open the project’s .ipynb notebook and select “Python (CS228 Face)” as the kernel. An exported .html notebook displays results but cannot execute code.
+Open `228 Checkpoint 1.ipynb` and select **Python (CS228 Face)**. CUDA execution is recommended for training. Analysis of saved CSV files does not require a GPU.
 
-Run all cells from the beginning in order. The first model initialization also downloads the pretrained VGGFace2 weights used by InceptionResnetV1. [GitHub](https://github.com/timesler/facenet-pytorch?utm_source=chatgpt.com)
+## Dataset and model access
 
-Before running the export cells, replace any machine-specific project directory with your local repository path.
+Dataset: [WebFace 112x112 on Kaggle](https://www.kaggle.com/datasets/yakhyokhuja/webface-112x112).
 
-## REPRODUCIBILITY
+The notebook requests version 1 through KaggleHub:
 
-The data-selection seed is 42. Training experiments use seeds 42, 43, and 44.
+```python
+kagglehub.dataset_download("yakhyokhuja/webface-112x112/versions/1")
+```
 
-The reproducibility directory records image selections, partitions, assigned labels, experiment settings, package versions, and checkpoint hashes. Use these records to check that a rerun matches the submitted experiment.
+Initial access requires internet connectivity and may require Kaggle authentication. Keep credentials out of the repository. Subsequent downloads normally reuse the local cache; restarting a kernel does not delete that cache.
 
-The results directory contains exported scores, metrics with counts, threshold analysis, and training histories. Model checkpoints are saved locally and excluded from GitHub.
+The downloaded distribution lists its license as unknown. A separate CC0 listing does not establish the terms for this copy. Dataset images are not redistributed here.
 
-Fixed seeds support repeatability, but identical numerical results across different hardware and software environments are not guaranteed.
+The initial model cell loads VGGFace2-pretrained `InceptionResnetV1` through [facenet-pytorch](https://github.com/timesler/facenet-pytorch); the weights download on first use. The final embedding has 512 dimensions.
 
+### Data partition
 
+Twenty identities contribute 50 images each:
 
+| Partition | Images per identity | Total |
+|---|---:|---:|
+| Training | 25 | 500 |
+| Enrollment | 5 | 100 |
+| Validation | 10 | 200 |
+| Test | 10 | 200 |
 
+Partitions share identity labels but use different image files. Training updates weights; five enrollment images construct each template. Validation selects thresholds. Test probes evaluate the frozen procedure. See `split_manifest.csv` for exact selections.
 
+## Training configuration
 
-## REPOSITORY STRUCTURE
+| Setting | Value |
+|---|---|
+| Backbone | VGGFace2-pretrained InceptionResnetV1 |
+| Trainable backbone layers | Final `block8` and `last_linear` |
+| Trainable backbone parameters | 2,518,272 |
+| Temporary training head | Linear 512 to 20 classes |
+| Loss | Cross entropy |
+| Optimizer | Adam; betas 0.9/0.999; epsilon 1e-8; zero weight decay |
+| Backbone / head learning rate | 1e-5 / 1e-3 |
+| Batch size / epochs | 32 / 10 |
+| Backbone mode | Evaluation mode with selected parameters trainable |
+| Augmentation | None |
+| Preprocessing | RGB; bilinear resize to 160 × 160; `(pixel - 127.5) / 128` |
+| Training seeds | 42, 43, 44 |
+| Identity selection and split seed | 42 |
+| Expanded pair / poison-selection seeds | 2026 / 2027 |
+| Expanded budgets | 1, 3, 5 changed labels: 0.2%, 0.6%, 1.0% of training images |
 
-### 228 Checkpoint 1.ipynb
-Main notebook containing data loading, exploratory analysis, clean and poisoned fine-tuning, threshold calibration, evaluation, and error analysis.
+The classifier head is unused during verification. Each model constructs its own normalized enrollment templates from the same enrollment images. Within each seed, clean and poisoned runs start independently from matched initial weights and use matching head initialization and minibatch order. Budgets use nested poison-image selections, rather than continuing training from smaller-budget models.
 
-### requirements.txt
-Recorded versions of the Python packages used in the experiments. Follow the environment setup instructions for the separate installation of PyTorch and facenet-pytorch.
+## Execution workflows
 
-### reproducibility/
-Experiment configuration, environment information, image split manifest, clean and poisoned training labels, and model checkpoint hashes.
+### A. Full experiment, including training
 
-### results/
-Exported comparison scores, performance metrics with counts, approximate validation EER, training histories, training image statistics, and pair-selection similarities.
+Run the main notebook from the beginning in order. The initial installation cells are unnecessary if the environment is already configured. Checkpoint 1 cells establish data partitions, the pilot, training/scoring helpers, and exports. Checkpoint 2 follows with cells headed:
 
-### README.md
-Project overview, environment setup, dataset access, execution instructions, and reproducibility notes.
+1. **Checkpoint 2: Model-specific FMR calibration and bidirectional impersonation evaluation** — recalibrate and evaluate the pilot.
+2. **Expanded experiment: Freeze pairs, budgets, and poison images** — load or create the frozen plan.
+3. **Expanded experiment: Matched clean and poisoned training** — run or resume expanded training and export metrics.
+4. **Expanded analysis: Matched poisoning effects, budget response** — compare conditions and plot budget effects.
+5. **Margin analysis: Explain acceptance changes** — separate score and threshold movement.
+6. **Matched clean/poisoned ROC curves and empirical EER estimates** — regenerate curves and EER from saved scores.
+7. **Generate report tables from saved expanded results** — write report tables.
 
-### .gitignore
-Excludes local model checkpoints, dataset folders, notebook cache files, and credentials from version control.
+The intervening architecture and slide-table cells generate presentation/report assets. The optional inference demonstration is described separately below.
 
-## LOCAL FILES EXCLUDED FROM THE REPOSITORY
+The expanded runner loads completed runs when their saved experiment signature matches the current plan, labels, settings, and initialization. It skips those expanded training runs. A full notebook rerun still executes the earlier pilot training cells. If the signature check fails, investigate the discrepancy rather than deleting the existing signature to force reuse.
 
-### checkpoints/
-Initial model state and trained clean and poisoned model checkpoints. These are generated locally by the notebook.
+`MAX_NEW_RUNS` limits newly trained expanded runs when desired; `None` permits all remaining runs. `SAVE_MODEL_WEIGHTS=False` is the submitted expanded-run default. Validation/test scores, histories, and completion metadata are still saved.
 
-### .ipynb_checkpoints/
-Temporary notebook backups created by Jupyter.
+### B. Regenerate analysis from committed results without training
 
-Dataset images are stored in the local KaggleHub cache and are not included in the repository.
+A fresh kernel can run the saved-file analysis cells without executing the training cells. Select cells by the comment headers above, not Jupyter's execution counters. Run:
+
+- **Expanded analysis: Matched poisoning effects, budget response**
+- **Margin analysis: Explain acceptance changes**
+- **Matched clean/poisoned ROC curves and empirical EER estimates**
+- **Generate report tables from saved expanded results**
+
+These cells import their dependencies and read the committed plans, metrics, and per-run score files. The margin/ROC analysis can recompute calibration from validation scores; it does not choose thresholds using test outcomes. Architecture and slide-result-table cells may also be run separately.
+
+Generate the six-panel validation EER report figure from the saved EER CSV:
+
+```powershell
+python plot_validation_eer.py
+```
+
+This creates `figures/validation_eer_comparison.pdf`, its PNG version, an EER table, and supporting counts. Explicit paths can also be supplied:
+
+```powershell
+python plot_validation_eer.py --input results/expanded/expanded_eer.csv --output figures
+```
+
+The EER figure summarizes aggregate verification error, not targeted impersonation.
+
+### C. Optional inference demonstration
+
+Run **Prepare the inference demonstration**, then the cell calling:
+
+```python
+run_inference_demo(probe_index=0, reverse=False)
+```
+
+The preparation cell requires the dataset and the local `checkpoints/seed42_models.pt`. Weights are excluded from GitHub. To recreate them, run the earlier pilot-training and export cells. Saved CSVs alone cannot perform fresh image inference. Set `reverse=True` to evaluate a victim probe against the attacker template; this does not change the poisoning labels.
+
+## Metrics and interpretation
+
+Each validation/test partition produces 200 genuine and 3,800 impostor comparisons. Each target direction contains ten probes. Other-pair FMR in the bidirectional analysis excludes both target directions and has 3,780 comparisons.
+
+- **FMR:** false matches divided by impostor comparisons.
+- **FNMR:** false nonmatches divided by genuine comparisons.
+- **Forward acceptance/ASR:** attacker probes accepted against the victim template, out of ten.
+- **Reverse acceptance:** victim probes accepted against the attacker template, out of ten.
+- **Approximate EER:** average FMR and FNMR at the empirical threshold minimizing their absolute difference.
+- **Margin:** cosine score minus the decision threshold. Positive or zero margins are accepted.
+
+The decision rule is `cosine_score >= threshold`. The fixed clean-reference policy uses the matched clean model's validation 1% cutoff. Own-model policies calibrate each model separately on validation and freeze the cutoff before test evaluation. A validation target does not guarantee the same FMR on test data.
+
+At 3,800 validation impostor comparisons, a 1% target permits at most 38 false matches; a 0.1% target permits three, or about 0.079%. Four matches would exceed 0.1%. Reused probes, templates, identities, and clean controls limit independence. Three training seeds measure training variation, not three independent datasets.
+
+Six-panel EER plots use validation EER. The exported EER CSV also includes test-partition empirical EER; those test-derived thresholds are descriptive and are not the frozen deployment operating points.
+
+## Reproducibility and limitations
+
+Exact image selections, label assignments, configuration, and run metadata are recorded in `reproducibility/` and `results/expanded/`. Report rates should be checked against exported numerators, denominators, thresholds, and partitions. Fixed seeds do not guarantee bitwise-identical results across hardware/software environments; deterministic algorithms were not enabled in the recorded environment.
+
+Poisoning increased cross-identity similarity, but additional acceptances varied by pair, budget, seed, direction, and threshold policy. Investigating why some pairs remain below the acceptance boundary is future work for the final submission. The present margin analysis is descriptive, not a completed causal explanation.
