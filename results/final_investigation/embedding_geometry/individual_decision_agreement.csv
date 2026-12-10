@@ -1,0 +1,49 @@
+Pair,Model,Partition,Scope,Different decisions,Comparisons
+pair_02,Clean,validation,All comparisons,0,4000
+pair_02,Clean,validation,Forward,0,10
+pair_02,Clean,validation,Reverse,0,10
+pair_02,Clean,test,All comparisons,0,4000
+pair_02,Clean,test,Forward,0,10
+pair_02,Clean,test,Reverse,0,10
+pair_02,Poisoned,validation,All comparisons,0,4000
+pair_02,Poisoned,validation,Forward,0,10
+pair_02,Poisoned,validation,Reverse,0,10
+pair_02,Poisoned,test,All comparisons,0,4000
+pair_02,Poisoned,test,Forward,0,10
+pair_02,Poisoned,test,Reverse,0,10
+pair_03,Clean,validation,All comparisons,0,4000
+pair_03,Clean,validation,Forward,0,10
+pair_03,Clean,validation,Reverse,0,10
+pair_03,Clean,test,All comparisons,0,4000
+pair_03,Clean,test,Forward,0,10
+pair_03,Clean,test,Reverse,0,10
+pair_03,Poisoned,validation,All comparisons,0,4000
+pair_03,Poisoned,validation,Forward,0,10
+pair_03,Poisoned,validation,Reverse,0,10
+pair_03,Poisoned,test,All comparisons,1,4000
+pair_03,Poisoned,test,Forward,0,10
+pair_03,Poisoned,test,Reverse,0,10
+pair_05,Clean,validation,All comparisons,0,4000
+pair_05,Clean,validation,Forward,0,10
+pair_05,Clean,validation,Reverse,0,10
+pair_05,Clean,test,All comparisons,0,4000
+pair_05,Clean,test,Forward,0,10
+pair_05,Clean,test,Reverse,0,10
+pair_05,Poisoned,validation,All comparisons,0,4000
+pair_05,Poisoned,validation,Forward,0,10
+pair_05,Poisoned,validation,Reverse,0,10
+pair_05,Poisoned,test,All comparisons,0,4000
+pair_05,Poisoned,test,Forward,0,10
+pair_05,Poisoned,test,Reverse,0,10
+pair_06,Clean,validation,All comparisons,0,4000
+pair_06,Clean,validation,Forward,0,10
+pair_06,Clean,validation,Reverse,0,10
+pair_06,Clean,test,All comparisons,0,4000
+pair_06,Clean,test,Forward,0,10
+pair_06,Clean,test,Reverse,0,10
+pair_06,Poisoned,validation,All comparisons,0,4000
+pair_06,Poisoned,validation,Forward,0,10
+pair_06,Poisoned,validation,Reverse,0,10
+pair_06,Poisoned,test,All comparisons,0,4000
+pair_06,Poisoned,test,Forward,0,10
+pair_06,Poisoned,test,Reverse,0,10

@@ -1,0 +1,16 @@
+{
+  "run": "pair_02_budget_5_seed_42",
+  "seed": 42,
+  "source_experiment_signature": "09d2c57fb4830a92e1a5180a7b9978ada716d978403c8a643ccfba342c18ba2f",
+  "training_settings": {
+    "epochs": 10,
+    "backbone_lr": 1e-05,
+    "head_lr": 0.001,
+    "batch_size": 32
+  },
+  "torch_version": "2.11.0+cu128",
+  "device": "cuda",
+  "own_validation_1pct_threshold": 0.472683995962143,
+  "purpose": "Embedding-level follow-up reproduction",
+  "original_results_modified": false
+}
