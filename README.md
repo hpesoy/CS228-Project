@@ -1,4 +1,4 @@
-# Targeted Label Flipping in Face Verification
+﻿# Targeted Label Flipping in Face Verification
 
 **Author:** Yoseph Feleke  
 **Institution:** San Jose State University  
@@ -17,78 +17,78 @@ The expanded experiment extends the original single-pair pilot with:
 
 The completed final investigation adds individual-probe decision checks for all six pairs and three seeds, plus reproduced embedding analysis for pairs 02, 03, 05, and 06 at seed 42 and budget five. It examines probe/template movement, within-identity coherence, selected-image representativeness, and attacker/victim genuine verification. Original expanded results are preserved separately from reproduced-model outputs.
 
-**Main notebook:** `228 Checkpoint 1.ipynb`. Despite its original filename, it contains the pilot, expanded experiment, and completed final investigation. Start Jupyter from the repository root. Saved-result analysis can run without a GPU, dataset images, or model checkpoints; image inference and model reproduction require additional local resources described below.
+**Main notebook:** `CS228 Final Project Code.ipynb`. Despite its original filename, it contains the pilot, expanded experiment, and completed final investigation. Start Jupyter from the repository root. Saved-result analysis can run without a GPU, dataset images, or model checkpoints; image inference and model reproduction require additional local resources described below.
 
 ## Repository structure
 
 ```text
 CS228-Project/
-├── 228 Checkpoint 1.ipynb
-├── 228 Checkpoint 2.html
-├── README.md
-├── requirements.txt
-├── requirements-notebook.txt
-├── plot_validation_eer.py
-├── .gitignore
-├── reproducibility/
-│   ├── split_manifest.csv
-│   ├── training_labels.csv
-│   ├── experiment_config.json
-│   ├── expanded_experiment_plan.json
-│   ├── environment.json
-│   └── checkpoint_hashes.json
-├── results/
-│   ├── comparison_scores.csv
-│   ├── metrics_with_counts.csv
-│   ├── pilot_bidirectional_recalibrated.csv
-│   ├── expanded/
-│   │   ├── expanded_metrics.csv
-│   │   ├── expanded_eer.csv
-│   │   ├── matched_poisoning_effects.csv
-│   │   ├── matched_effects_seed_summary.csv
-│   │   ├── paired_probe_margins.csv
-│   │   ├── margin_analysis_by_seed.csv
-│   │   ├── margin_analysis_seed_means.csv
-│   │   ├── report_roc_curve.csv
-│   │   ├── report_roc_operating_points.csv
-│   │   ├── experiment_signature.txt
-│   │   └── <run_name>/
-│   │       ├── validation_scores.csv
-│   │       ├── test_scores.csv
-│   │       ├── training_history.csv
-│   │       └── complete.json
-│   └── final_investigation/
-│       ├── checkpoint_inventory.csv
-│       ├── focused_decision_transitions.csv
-│       ├── focused_identity_genuine_performance.csv
-│       ├── focused_paired_probe_decisions.csv
-│       ├── embedding_replays/
-│       │   ├── reproduction_comparison.csv
-│       │   └── <reproduced_run_name>/
-│       │       ├── embeddings.npz
-│       │       ├── reproduction_metadata.json
-│       │       ├── validation_scores.csv
-│       │       ├── test_scores.csv
-│       │       └── training_history.csv
-│       └── embedding_geometry/
-│           ├── individual_decision_agreement.csv
-│           ├── probe_template_decomposition.csv
-│           ├── probe_template_summary.csv
-│           ├── within_identity_coherence.csv
-│           └── poison_representativeness.csv
-├── figures/
-│   ├── ...                     # Original EDA, architecture, and expanded plots
-│   └── final_investigation/
-│       ├── pair_02_vs_03_forward_margins.pdf
-│       ├── pair_02_vs_03_reverse_margins.pdf
-│       ├── pair_05_vs_06_forward_margins.pdf
-│       ├── pair_05_vs_06_reverse_margins.pdf
-│       ├── probe_template_contributions_seed42.pdf
-│       └── poison_representativeness_seed42.pdf
-└── report_updates/
-    ├── expanded_bidirectional.tex
-    ├── expanded_operating_points.tex
-    └── baseline_error_cases.tex
+â”œâ”€â”€ CS228 Final Project Code.ipynb
+â”œâ”€â”€ 228 Checkpoint 2.html
+â”œâ”€â”€ README.md
+â”œâ”€â”€ requirements.txt
+â”œâ”€â”€ requirements-notebook.txt
+â”œâ”€â”€ plot_validation_eer.py
+â”œâ”€â”€ .gitignore
+â”œâ”€â”€ reproducibility/
+â”‚   â”œâ”€â”€ split_manifest.csv
+â”‚   â”œâ”€â”€ training_labels.csv
+â”‚   â”œâ”€â”€ experiment_config.json
+â”‚   â”œâ”€â”€ expanded_experiment_plan.json
+â”‚   â”œâ”€â”€ environment.json
+â”‚   â””â”€â”€ checkpoint_hashes.json
+â”œâ”€â”€ results/
+â”‚   â”œâ”€â”€ comparison_scores.csv
+â”‚   â”œâ”€â”€ metrics_with_counts.csv
+â”‚   â”œâ”€â”€ pilot_bidirectional_recalibrated.csv
+â”‚   â”œâ”€â”€ expanded/
+â”‚   â”‚   â”œâ”€â”€ expanded_metrics.csv
+â”‚   â”‚   â”œâ”€â”€ expanded_eer.csv
+â”‚   â”‚   â”œâ”€â”€ matched_poisoning_effects.csv
+â”‚   â”‚   â”œâ”€â”€ matched_effects_seed_summary.csv
+â”‚   â”‚   â”œâ”€â”€ paired_probe_margins.csv
+â”‚   â”‚   â”œâ”€â”€ margin_analysis_by_seed.csv
+â”‚   â”‚   â”œâ”€â”€ margin_analysis_seed_means.csv
+â”‚   â”‚   â”œâ”€â”€ report_roc_curve.csv
+â”‚   â”‚   â”œâ”€â”€ report_roc_operating_points.csv
+â”‚   â”‚   â”œâ”€â”€ experiment_signature.txt
+â”‚   â”‚   â””â”€â”€ <run_name>/
+â”‚   â”‚       â”œâ”€â”€ validation_scores.csv
+â”‚   â”‚       â”œâ”€â”€ test_scores.csv
+â”‚   â”‚       â”œâ”€â”€ training_history.csv
+â”‚   â”‚       â””â”€â”€ complete.json
+â”‚   â””â”€â”€ final_investigation/
+â”‚       â”œâ”€â”€ checkpoint_inventory.csv
+â”‚       â”œâ”€â”€ focused_decision_transitions.csv
+â”‚       â”œâ”€â”€ focused_identity_genuine_performance.csv
+â”‚       â”œâ”€â”€ focused_paired_probe_decisions.csv
+â”‚       â”œâ”€â”€ embedding_replays/
+â”‚       â”‚   â”œâ”€â”€ reproduction_comparison.csv
+â”‚       â”‚   â””â”€â”€ <reproduced_run_name>/
+â”‚       â”‚       â”œâ”€â”€ embeddings.npz
+â”‚       â”‚       â”œâ”€â”€ reproduction_metadata.json
+â”‚       â”‚       â”œâ”€â”€ validation_scores.csv
+â”‚       â”‚       â”œâ”€â”€ test_scores.csv
+â”‚       â”‚       â””â”€â”€ training_history.csv
+â”‚       â””â”€â”€ embedding_geometry/
+â”‚           â”œâ”€â”€ individual_decision_agreement.csv
+â”‚           â”œâ”€â”€ probe_template_decomposition.csv
+â”‚           â”œâ”€â”€ probe_template_summary.csv
+â”‚           â”œâ”€â”€ within_identity_coherence.csv
+â”‚           â””â”€â”€ poison_representativeness.csv
+â”œâ”€â”€ figures/
+â”‚   â”œâ”€â”€ ...                     # Original EDA, architecture, and expanded plots
+â”‚   â””â”€â”€ final_investigation/
+â”‚       â”œâ”€â”€ pair_02_vs_03_forward_margins.pdf
+â”‚       â”œâ”€â”€ pair_02_vs_03_reverse_margins.pdf
+â”‚       â”œâ”€â”€ pair_05_vs_06_forward_margins.pdf
+â”‚       â”œâ”€â”€ pair_05_vs_06_reverse_margins.pdf
+â”‚       â”œâ”€â”€ probe_template_contributions_seed42.pdf
+â”‚       â””â”€â”€ poison_representativeness_seed42.pdf
+â””â”€â”€ report_updates/
+    â”œâ”€â”€ expanded_bidirectional.tex
+    â”œâ”€â”€ expanded_operating_points.tex
+    â””â”€â”€ baseline_error_cases.tex
 ```
 
 The structure above lists the main reproducibility files; additional original result files are retained. Each final-investigation figure also has a PNG version. Local `checkpoints/`, notebook cache files, and dataset images are excluded from version control. The committed `.npz` archives contain derived embeddings, not image pixels or model weights. The HTML export is a saved snapshot and does not replace the executable notebook or the saved CSV results.
@@ -147,7 +147,7 @@ python -c "import torch; print('PyTorch:', torch.__version__); print('CUDA avail
 python -m notebook
 ```
 
-Open `228 Checkpoint 1.ipynb` and select **Python (CS228 Face)**. CUDA execution is recommended for training. Analysis of saved CSV files does not require a GPU.
+Open `CS228 Final Project Code.ipynb` and select **Python (CS228 Face)**. CUDA execution is recommended for training. Analysis of saved CSV files does not require a GPU.
 
 ## Dataset and model access
 
@@ -192,7 +192,7 @@ Partitions share identity labels but use different image files. Training updates
 | Batch size / epochs | 32 / 10 |
 | Backbone mode | Evaluation mode with selected parameters trainable |
 | Augmentation | None |
-| Preprocessing | RGB; bilinear resize to 160 × 160; `(pixel - 127.5) / 128` |
+| Preprocessing | RGB; bilinear resize to 160 Ã— 160; `(pixel - 127.5) / 128` |
 | Training seeds | 42, 43, 44 |
 | Identity selection and split seed | 42 |
 | Expanded pair / poison-selection seeds | 2026 / 2027 |
@@ -207,9 +207,9 @@ The classifier head is unused during verification. Each model constructs its own
 | Goal | Cells / workflow | Dataset or weights needed? |
 |---|---|---|
 | Replot original expanded results | Workflow B | No |
-| Recreate final individual-margin and genuine-error summaries | Final investigation 1–5 in workflow D | No |
-| Recreate decomposition/coherence plots from committed embeddings | Final investigation 1, then 9–11 in workflow D | No |
-| Reproduce the five follow-up models and embeddings | Final investigation 1–8 in workflow E | Dataset and original local initialization checkpoint |
+| Recreate final individual-margin and genuine-error summaries | Final investigation 1â€“5 in workflow D | No |
+| Recreate decomposition/coherence plots from committed embeddings | Final investigation 1, then 9â€“11 in workflow D | No |
+| Reproduce the five follow-up models and embeddings | Final investigation 1â€“8 in workflow E | Dataset and original local initialization checkpoint |
 | Run fresh image inference for the demonstration | Workflow C | Dataset and pilot model checkpoint |
 | Rebuild the original pilot and expanded experiment | Workflow A | Dataset; initialization and weights are created locally |
 
@@ -219,13 +219,13 @@ Select cells by their descriptive comment headers. Jupyter execution counters ch
 
 Run the main notebook from the beginning in order. The initial installation cells are unnecessary if the environment is already configured. Checkpoint 1 cells establish data partitions, the pilot, training/scoring helpers, and exports. Checkpoint 2 follows with cells headed:
 
-1. **Checkpoint 2: Model-specific FMR calibration and bidirectional impersonation evaluation** — recalibrate and evaluate the pilot.
-2. **Expanded experiment: Freeze pairs, budgets, and poison images** — load or create the frozen plan.
-3. **Expanded experiment: Matched clean and poisoned training** — run or resume expanded training and export metrics.
-4. **Expanded analysis: Matched poisoning effects, budget response** — compare conditions and plot budget effects.
-5. **Margin analysis: Explain acceptance changes** — separate score and threshold movement.
-6. **Matched clean/poisoned ROC curves and empirical EER estimates** — regenerate curves and EER from saved scores.
-7. **Generate report tables from saved expanded results** — write report tables.
+1. **Checkpoint 2: Model-specific FMR calibration and bidirectional impersonation evaluation** â€” recalibrate and evaluate the pilot.
+2. **Expanded experiment: Freeze pairs, budgets, and poison images** â€” load or create the frozen plan.
+3. **Expanded experiment: Matched clean and poisoned training** â€” run or resume expanded training and export metrics.
+4. **Expanded analysis: Matched poisoning effects, budget response** â€” compare conditions and plot budget effects.
+5. **Margin analysis: Explain acceptance changes** â€” separate score and threshold movement.
+6. **Matched clean/poisoned ROC curves and empirical EER estimates** â€” regenerate curves and EER from saved scores.
+7. **Generate report tables from saved expanded results** â€” write report tables.
 
 The intervening architecture and slide-table cells generate presentation/report assets. The optional inference demonstration is described separately below.
 
@@ -272,11 +272,11 @@ The preparation cell requires the dataset and the local `checkpoints/seed42_mode
 
 Start a fresh kernel in the repository root. For the original-score analysis, run the cells whose headers begin:
 
-1. **Final investigation 1: Load saved Checkpoint 2 results** — sets `FINAL_ROOT = Path.cwd()`, reads the frozen plan and metrics, and selects budget five, all six pairs, seeds 42/43/44, and the own-validation-1% policy.
-2. **Final investigation 2: Match individual probes across models** — matches saved probe comparisons, validates selected counts, and computes attacker/victim genuine errors.
-3. **Final investigation 3: Summarize decision transitions** — records clean/poisoned acceptance, new and lost acceptances, and individual margin summaries.
-4. **Final investigation 4: Plot individual margins and inventory** — saves forward/reverse margin figures and checks whether local expanded checkpoints exist.
-5. **Final investigation 5: Check resources for embedding analysis** — prints resource availability and the complete genuine-error summary. This diagnostic does not train models.
+1. **Final investigation 1: Load saved Checkpoint 2 results** â€” sets `FINAL_ROOT = Path.cwd()`, reads the frozen plan and metrics, and selects budget five, all six pairs, seeds 42/43/44, and the own-validation-1% policy.
+2. **Final investigation 2: Match individual probes across models** â€” matches saved probe comparisons, validates selected counts, and computes attacker/victim genuine errors.
+3. **Final investigation 3: Summarize decision transitions** â€” records clean/poisoned acceptance, new and lost acceptances, and individual margin summaries.
+4. **Final investigation 4: Plot individual margins and inventory** â€” saves forward/reverse margin figures and checks whether local expanded checkpoints exist.
+5. **Final investigation 5: Check resources for embedding analysis** â€” prints resource availability and the complete genuine-error summary. This diagnostic does not train models.
 
 Missing checkpoint entries in the inventory are expected in a fresh clone because model weights are not committed. They do not prevent analysis of saved scores. The inventory describes the current machine; it is not evidence that the original training failed.
 
@@ -286,7 +286,7 @@ To regenerate the geometry analysis directly from the committed embedding archiv
 2. **Final investigation 10: Decompose score changes into probe and template contributions**.
 3. **Final investigation 11: Examine within-identity coherence**.
 
-This second route does **not** require cells 6–8, dataset downloads, model weights, or GPU inference. It reads five existing archives: `clean_seed_42` and the four poisoned runs for pairs 02/03/05/06. If a kernel restarts before cell 11, rerun final-investigation cells **1, 9, and 10**, then **11**.
+This second route does **not** require cells 6â€“8, dataset downloads, model weights, or GPU inference. It reads five existing archives: `clean_seed_42` and the four poisoned runs for pairs 02/03/05/06. If a kernel restarts before cell 11, rerun final-investigation cells **1, 9, and 10**, then **11**.
 
 Cells 8 and 11 retain some early comments mentioning only pairs 02/03; their current `replay_jobs` and `GEOMETRY_PAIRS` lists include **02, 03, 05, and 06**. The executable lists determine the scope. These are seed-42, budget-five analyses, not another three-seed study.
 
@@ -302,12 +302,12 @@ Required local resources:
 - The original `checkpoints/fine_tuning_start.pt`, excluded from GitHub. If it is unavailable, recreate initialization through the original notebook setup/export workflow and verify it against the saved experiment signature before claiming a matched reproduction. A fresh clone alone does not supply this checkpoint.
 - The recorded environment, or a documented compatible replacement. Numerical identity across environments is not guaranteed.
 
-Run final-investigation cells **1–5**, then:
+Run final-investigation cells **1â€“5**, then:
 
-1. **Final investigation 6: Restore the original experiment setup** — restores image ordering, labels, and settings; verifies all 1,000 selected image hashes and the original initialization/experiment signature. Edit `data_root` if the KaggleHub cache is elsewhere. If verification fails, investigate the mismatch; do not remove or replace the original signature to bypass the check.
-2. **Final investigation 7: Define selected model reproduction** — defines training and export helpers.
-3. **Final investigation 8: Reproduce seed-42 clean, pair-02, and pair-03 models** — despite the early header, its current job list includes **one clean model and four poisoned models: pairs 02, 03, 05, and 06**. Every poisoned model uses five flipped labels and seed 42. Matching existing local replay checkpoints are reused; otherwise models are trained.
-4. **Final investigation 9–11** — verify decisions, then generate the geometry summaries and plots.
+1. **Final investigation 6: Restore the original experiment setup** â€” restores image ordering, labels, and settings; verifies all 1,000 selected image hashes and the original initialization/experiment signature. Edit `data_root` if the KaggleHub cache is elsewhere. If verification fails, investigate the mismatch; do not remove or replace the original signature to bypass the check.
+2. **Final investigation 7: Define selected model reproduction** â€” defines training and export helpers.
+3. **Final investigation 8: Reproduce seed-42 clean, pair-02, and pair-03 models** â€” despite the early header, its current job list includes **one clean model and four poisoned models: pairs 02, 03, 05, and 06**. Every poisoned model uses five flipped labels and seed 42. Matching existing local replay checkpoints are reused; otherwise models are trained.
+4. **Final investigation 9â€“11** â€” verify decisions, then generate the geometry summaries and plots.
 
 Reproduced weights are saved locally under `checkpoints/final_investigation/`. Embeddings, validation/test scores, training histories, and metadata are saved separately under `results/final_investigation/embedding_replays/`. These exports do not replace original expanded-run scores.
 
@@ -319,16 +319,16 @@ The following original test results use **five flipped labels** and **each model
 
 | Pair | Initial training-centroid similarity | Clean forward | Poisoned forward | Clean reverse | Poisoned reverse |
 |---|---:|---|---|---|---|
-| 01 | −0.222 | 0 / 0 / 0 | 0 / 0 / 0 | 0 / 0 / 0 | 0 / 0 / 0 |
-| 02 | −0.083 | 0 / 0 / 0 | 8 / 0 / 8 | 0 / 0 / 0 | 1 / 0 / 1 |
-| 03 | −0.048 | 0 / 0 / 0 | 0 / 0 / 0 | 0 / 0 / 0 | 0 / 0 / 0 |
-| 04 | −0.001 | 0 / 0 / 0 | 0 / 0 / 0 | 0 / 0 / 0 | 0 / 0 / 0 |
+| 01 | âˆ’0.222 | 0 / 0 / 0 | 0 / 0 / 0 | 0 / 0 / 0 | 0 / 0 / 0 |
+| 02 | âˆ’0.083 | 0 / 0 / 0 | 8 / 0 / 8 | 0 / 0 / 0 | 1 / 0 / 1 |
+| 03 | âˆ’0.048 | 0 / 0 / 0 | 0 / 0 / 0 | 0 / 0 / 0 | 0 / 0 / 0 |
+| 04 | âˆ’0.001 | 0 / 0 / 0 | 0 / 0 / 0 | 0 / 0 / 0 | 0 / 0 / 0 |
 | 05 | 0.249 | 1 / 0 / 1 | 4 / 3 / 4 | 0 / 0 / 0 | 8 / 3 / 9 |
 | 06 | 0.257 | 0 / 0 / 0 | 0 / 0 / 0 | 0 / 0 / 0 | 2 / 2 / 1 |
 
 Original individual margins show that all forward probes remain below the boundary for pairs 01, 03, 04, and 06. This does not mean their embeddings were unaffected. Pair 06 also has reverse acceptances, so resistance must be qualified by direction and operating point.
 
-In the reproduced seed-42 models, pair 02's mean forward score increases by 0.3857, moving its mean margin from −0.3407 to 0.0314, with 8/10 accepts. Pair 03's score increases by a comparable 0.3634, but its mean margin moves from −0.5179 to −0.1522, with 0/10 accepts. Both probe and template movement contribute. Individual margins determine acceptance; a mean alone can conceal accepted probes.
+In the reproduced seed-42 models, pair 02's mean forward score increases by 0.3857, moving its mean margin from âˆ’0.3407 to 0.0314, with 8/10 accepts. Pair 03's score increases by a comparable 0.3634, but its mean margin moves from âˆ’0.5179 to âˆ’0.1522, with 0/10 accepts. Both probe and template movement contribute. Individual margins determine acceptance; a mean alone can conceal accepted probes.
 
 Pairs 03 and 05 use the same attacker (`id_810`), the same five selected training images, and the same clean seed-42 control, but different victims. Their reproduced poisoned forward counts are 0/10 and 4/10. Average attacker coherence and selected-image representativeness therefore do not consistently explain the outcomes. These are descriptive, post-hoc geometric comparisons, not independent causal effects or a validated predictor of susceptibility.
 
@@ -365,9 +365,10 @@ Remaining extensions include additional independent identity pairs, additional e
 ## Code and data attribution
 
 - **FaceNet-PyTorch implementation and pretrained-weight loader:** Tim Esler, [facenet-pytorch](https://github.com/timesler/facenet-pytorch), version 2.6.0. The experiment uses its `InceptionResnetV1` implementation and VGGFace2-pretrained weights.
-- **Embedding-based recognition background:** F. Schroff, D. Kalenichenko, and J. Philbin, “FaceNet: A Unified Embedding for Face Recognition and Clustering,” CVPR, 2015. The adaptation loss here is cross entropy, not FaceNet triplet loss.
-- **Pretraining dataset:** Q. Cao et al., “VGGFace2: A Dataset for Recognising Faces Across Pose and Age,” FG, 2018.
-- **Adaptation/evaluation data:** [WebFace 112x112, version 1](https://www.kaggle.com/datasets/yakhyokhuja/webface-112x112), derived from CASIA-WebFace; D. Yi et al., “Learning Face Representation from Scratch,” 2014.
+- **Embedding-based recognition background:** F. Schroff, D. Kalenichenko, and J. Philbin, â€œFaceNet: A Unified Embedding for Face Recognition and Clustering,â€ CVPR, 2015. The adaptation loss here is cross entropy, not FaceNet triplet loss.
+- **Pretraining dataset:** Q. Cao et al., â€œVGGFace2: A Dataset for Recognising Faces Across Pose and Age,â€ FG, 2018.
+- **Adaptation/evaluation data:** [WebFace 112x112, version 1](https://www.kaggle.com/datasets/yakhyokhuja/webface-112x112), derived from CASIA-WebFace; D. Yi et al., â€œLearning Face Representation from Scratch,â€ 2014.
 - **Framework and access utilities:** PyTorch/torchvision for training and transforms; KaggleHub for downloading/caching data. Recorded package versions appear in the dependency files.
 
 The final report provides the research-paper references. Retain original attribution for any additional copied starter or plotting code when modifying or redistributing the implementation.
+
